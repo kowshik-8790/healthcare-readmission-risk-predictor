@@ -1,0 +1,72 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Hospital Readmission Risk Predictor</title>
+  <link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
+</head>
+<body>
+  <main class="container">
+    <header class="header">
+      <h1>Hospital 30-Day Readmission Risk Predictor</h1>
+      <p class="subtitle">Clinical ML risk scoring powered by Gradient Boosting, Flask REST API &amp; SQLite</p>
+      {% if metrics %}
+      <div class="metrics-bar">
+        <span>Model Accuracy: <strong>{{ (metrics.accuracy * 100) | round(1) }}%</strong></span>
+        <span>ROC-AUC: <strong>{{ metrics.roc_auc }}</strong></span>
+        <span>F1 Score: <strong>{{ metrics.f1_score }}</strong></span>
+      </div>
+      {% endif %}
+    </header>
+
+    <section class="grid">
+      <form id="predict-form" class="card">
+        <h2>Patient Clinical Profile</h2>
+        <div class="form-grid">
+          <label>Patient ID / Name<input type="text" name="patient_name" value="PAT-1042" required></label>
+          <label>Age<input type="number" name="age" min="18" max="105" value="64" required></label>
+          <label>Length of Stay (days)<input type="number" name="length_of_stay" min="1" max="30" value="6" required></label>
+          <label>Lab Procedures<input type="number" name="num_lab_procedures" min="1" max="120" value="42" required></label>
+          <label>Medications<input type="number" name="num_medications" min="1" max="50" value="14" required></label>
+          <label>Prior Inpatient Visits<input type="number" name="prior_inpatient_visits" min="0" max="15" value="2" required></label>
+          <label>Prior Emergency Visits<input type="number" name="prior_emergency_visits" min="0" max="15" value="1" required></label>
+          <label>Comorbidity Score (0-6)<input type="number" name="comorbidity_score" min="0" max="6" value="3" required></label>
+          <label>Admission Type
+            <select name="admission_type">
+              <option value="Emergency">Emergency</option>
+              <option value="Urgent">Urgent</option>
+              <option value="Elective">Elective</option>
+            </select>
+          </label>
+          <label>Discharge Disposition
+            <select name="discharge_disposition">
+              <option value="Home">Home</option>
+              <option value="Home Health">Home Health</option>
+              <option value="Skilled Nursing">Skilled Nursing</option>
+            </select>
+          </label>
+          <label>Primary Diagnosis
+            <select name="primary_diagnosis">
+              <option value="Cardiovascular">Cardiovascular</option>
+              <option value="Respiratory">Respiratory</option>
+              <option value="Diabetes">Diabetes</option>
+              <option value="Renal">Renal</option>
+              <option value="Orthopedic">Orthopedic</option>
+            </select>
+          </label>
+        </div>
+        <button type="submit">Assess Readmission Risk</button>
+      </form>
+
+      <section class="card">
+        <h2>Prediction Result</h2>
+        <div id="result-box" class="result-empty">Submit patient metrics to compute 30-day readmission probability.</div>
+        <h3>Recent Assessments</h3>
+        <div id="history-list" class="history-list"></div>
+      </section>
+    </section>
+  </main>
+  <script src="{{ url_for('static', filename='app.js') }}"></script>
+</body>
+</html>

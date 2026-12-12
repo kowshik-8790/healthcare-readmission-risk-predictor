@@ -1,0 +1,34 @@
+{
+  "info": {
+    "name": "Hospital Readmission Risk Predictor API",
+    "schema": "https://schema.getpostman.com/json/collection/v2.1.0/collection.json"
+  },
+  "item": [
+    {
+      "name": "Health Check",
+      "request": {
+        "method": "GET",
+        "url": "http://127.0.0.1:5000/api/health"
+      }
+    },
+    {
+      "name": "Predict Readmission Risk",
+      "request": {
+        "method": "POST",
+        "header": [{ "key": "Content-Type", "value": "application/json" }],
+        "body": {
+          "mode": "raw",
+          "raw": "{\n  \"patient_name\": \"PAT-2041\",\n  \"age\": 68,\n  \"length_of_stay\": 7,\n  \"num_lab_procedures\": 52,\n  \"num_medications\": 16,\n  \"prior_inpatient_visits\": 2,\n  \"prior_emergency_visits\": 1,\n  \"comorbidity_score\": 4,\n  \"admission_type\": \"Emergency\",\n  \"discharge_disposition\": \"Skilled Nursing\",\n  \"primary_diagnosis\": \"Cardiovascular\"\n}"
+        },
+        "url": "http://127.0.0.1:5000/api/predict"
+      }
+    },
+    {
+      "name": "Get Recent Predictions",
+      "request": {
+        "method": "GET",
+        "url": "http://127.0.0.1:5000/api/predictions"
+      }
+    }
+  ]
+}

@@ -52,7 +52,6 @@ def generate_clinical_dataset(seed: int = 42, n_samples: int = 3000) -> pd.DataF
         p=[0.30, 0.22, 0.22, 0.14, 0.12],
     )
 
-    # Underlying clinical risk logit
     logit = (
         -3.4
         + 0.025 * (age - 50)
